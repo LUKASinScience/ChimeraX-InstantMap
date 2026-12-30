@@ -194,7 +194,9 @@ class InstantMapTool(ToolInstance):
         outer_layout.addWidget(self._tabs)
 
         self._tabs.addTab(self._build_browser_tab(), "RELION Browser")
-        self._tabs.addTab(self._build_relion_tab(), "RELION History")
+        history = self._build_relion_tab()
+        history.setMinimumHeight(640)   # in a short docked panel scroll the tab instead of squeezing the lists away
+        self._tabs.addTab(self._make_scrollable(history), "RELION History")
         self._tabs.addTab(self._make_scrollable(self._build_cryosparc_tab()), "CryoSPARC Browser")
         self._tabs.addTab(self._make_scrollable(self._build_ssh_tab()), "SSH")
 

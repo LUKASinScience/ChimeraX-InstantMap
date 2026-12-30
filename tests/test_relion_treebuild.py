@@ -60,3 +60,8 @@ def test_render_svg_contains_both_jobs(tmp_path):
     assert svg.startswith("<svg")
     assert "Import/job001" in svg
     assert "Class3D/job002" in svg
+
+
+def test_render_svg_connects_parent_bottom_to_child_top():
+    tree = {"layers": [["a"], ["b"]], "parents": {"a": set(), "b": {"a"}}, "artifacts": {}, "stats": {}}
+    assert 'points="100.0,60.0 100.0,70.0 100.0,70.0 100.0,80.0"' in render_svg(tree)

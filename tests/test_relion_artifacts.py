@@ -258,3 +258,12 @@ def test_parse_job_options_empty_when_no_job_star(tmp_path):
     job_dir = tmp_path / "Import" / "job001"
     job_dir.mkdir(parents=True)
     assert parse_job_options(job_dir) == {}
+
+
+def test_latest_map_is_the_last_iteration_not_the_first(tmp_path):
+    for name in ("run_it000_class001.mrc", "run_it025_class001.mrc", "run_it005_class001.mrc", "run_ct25_it030_class001.mrc"):
+        (tmp_path / name).touch()
+    assert scan_job_artifacts(tmp_path)["latest_map"] == tmp_path / "run_ct25_it030_class001.mrc"
+    (tmp_path / "run_class001.mrc").touch()   # the final map of a finished job wins
+    assert scan_job_artifacts(tmp_path)["latest_map"] == tmp_path / "run_class001.mrc"
+    assert list_class_maps(tmp_path) == [tmp_path / "run_class001.mrc"]

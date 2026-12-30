@@ -1,6 +1,14 @@
 import re
 import shlex
 
+# run_class001.mrc (final), run_it025_class001.mrc, run_ct25_it030_class001.mrc (continued job)
+_CLASS_MAP = re.compile(r"run_(?:ct\d+_)?(?:it(\d+)_)?class(\d+)\.mrc", re.IGNORECASE)
+
+
+def _iteration(match):
+    """The final map carries no iteration number and is newer than all numbered ones."""
+    return int(match.group(1)) if match.group(1) else float("inf")
+
 STATE_MARKERS = (
     ("RELION_JOB_EXIT_FAILURE", "failed"),
     ("RELION_JOB_EXIT_ABORTED", "aborted"),
@@ -35,6 +43,7 @@ def scan_job_artifacts(job_dir):
         "half_map_2": None,
         "mask": None,
     }
+    latest = None   # (iteration, -class): the last iteration, lowest class of it
     for name in names:
         lowered = name.lower()
         full = job_dir / name
@@ -44,8 +53,11 @@ def scan_job_artifacts(job_dir):
             artifacts["half_map_1"] = full
         elif re.fullmatch(r"run_half2_class\d+_unfil\.mrc", lowered):
             artifacts["half_map_2"] = full
-        elif re.fullmatch(r"run_(it\d+_)?class\d+\.mrc", lowered) and artifacts["latest_map"] is None:
-            artifacts["latest_map"] = full
+        elif _CLASS_MAP.fullmatch(lowered):
+            match = _CLASS_MAP.fullmatch(lowered)
+            key = (_iteration(match), -int(match.group(2)))
+            if latest is None or key > latest:
+                latest, artifacts["latest_map"] = key, full
         elif lowered.endswith(".mrc") and "mask" in lowered and artifacts["mask"] is None:
             artifacts["mask"] = full
     return artifacts
@@ -62,13 +74,12 @@ def list_class_maps(job_dir):
     except OSError:
         return []
 
-    pattern = re.compile(r"run_(?:it(\d+)_)?class(\d+)\.mrc", re.IGNORECASE)
     by_class = {}
     for name in names:
-        m = pattern.fullmatch(name)
+        m = _CLASS_MAP.fullmatch(name)
         if not m:
             continue
-        iteration = int(m.group(1)) if m.group(1) else -1
+        iteration = _iteration(m)
         class_num = int(m.group(2))
         if class_num not in by_class or iteration > by_class[class_num][0]:
             by_class[class_num] = (iteration, job_dir / name)

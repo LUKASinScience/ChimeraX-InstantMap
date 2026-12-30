@@ -23,6 +23,9 @@ def instantmap_mask(session, volume, threshold=None, extend=0.0, soft_edge=0.0, 
         mask = make_mask(matrix, threshold, extend=extend, soft_edge=soft_edge, lowpass=lowpass, angpix=float(data.step[0]))
     except (ValueError, RuntimeError) as exc:
         raise UserError(str(exc))
+    if not mask.any():
+        raise UserError("the mask is empty: no voxel is above threshold %g (highest value in the map: %g)"
+                        % (threshold, matrix.max()))
     from chimerax.map_data import ArrayGridData
     from chimerax.map import volume_from_grid_data
     grid = ArrayGridData(mask, origin=tuple(data.origin), step=tuple(data.step),

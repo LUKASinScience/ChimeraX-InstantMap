@@ -84,10 +84,12 @@ def render_svg(tree):
             if parent not in pos:
                 continue
             px, py = pos[parent]
-            x1, y1 = px + CARD_W, py + CARD_H / 2
-            x2, y2 = cx1, cy1 + CARD_H / 2
-            parts.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" '
-                          'stroke="#999" stroke-width="1.5"/>' % (x1, y1, x2, y2))
+            # layers run top to bottom: elbow from the parent's bottom centre to the child's top centre
+            x1, y1 = px + CARD_W / 2, py + CARD_H
+            x2, y2 = cx1 + CARD_W / 2, cy1
+            mid = (y1 + y2) / 2
+            parts.append('<polyline points="%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="none" '
+                          'stroke="#999" stroke-width="1.5"/>' % (x1, y1, x1, mid, x2, mid, x2, y2))
 
     for job, (x, y) in pos.items():
         state = tree["artifacts"].get(job, {}).get("state", "unknown")
