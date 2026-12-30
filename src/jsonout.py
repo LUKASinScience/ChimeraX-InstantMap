@@ -4,7 +4,7 @@ Every file is one object: {"schema": "instantmap/1", "version": ..., "command": 
 import json
 
 SCHEMA = "instantmap/1"
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 
 
 def write(path, command, data=None, error=None):
