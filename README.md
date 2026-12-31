@@ -7,6 +7,10 @@
 
 
 
+<p align="center">
+  <a href="https://lukasinscience.github.io/ChimeraX-InstantMap/"><img src="https://img.shields.io/badge/%F0%9F%93%96_Open_the_guide-2563eb?style=for-the-badge" alt="Open the guide" /></a>
+</p>
+
 <p align="center"><img src="docs/assets/teaser.gif" alt="InstantMap teaser: map browser, mask creation, RELION history and job tree, CryoSPARC and SSH tabs" width="600" /></p>
 
 <p align="center"><sub>Teaser: browsing a Refine3D and a Class3D job, creating a mask, the RELION History with its job tree, and the CryoSPARC and SSH tabs. Demo project built from the public map EMD-101184 (human apoferritin), not real RELION output.</sub></p>
