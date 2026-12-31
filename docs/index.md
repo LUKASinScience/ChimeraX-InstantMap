@@ -37,7 +37,7 @@ content doesn't fit — the panel can still be resized smaller at any time.
 
 ## RELION Browser
 
-![RELION Browser tab, Map panel with the mask panel open below](screenshots/tool-panel-relion-browser.png)
+![RELION Browser tab on the Class3D job of the demo project, mask panel open below](screenshots/tool-panel-relion-browser.png)
 
 The **Map Browser** watches a directory for `.mrc`, `.mrcs`, `.mrc.gz`, `.map`, and `.map.gz` files:
 
@@ -61,7 +61,7 @@ more room.
 
 ## RELION History
 
-![RELION History tab showing an upstream job lineage](screenshots/tool-panel-relion-history.png)
+![RELION History tab: the upstream lineage of the demo project (Import, Class3D, Refine3D)](screenshots/tool-panel-relion-history.png)
 
 The tab has two sub-tabs, **History** (day-to-day browsing) and **Job Tree** (figure export).
 
