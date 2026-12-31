@@ -7,6 +7,10 @@
 
 
 
+<p align="center"><img src="docs/assets/teaser.gif" alt="InstantMap teaser: map browser, mask creation, RELION history and job tree, CryoSPARC and SSH tabs" width="600" /></p>
+
+<p align="center"><sub>Teaser: browsing a Refine3D and a Class3D job, creating a mask, the RELION History with its job tree, and the CryoSPARC and SSH tabs. Demo project built from the public map EMD-101184 (human apoferritin), not real RELION output.</sub></p>
+
 ---
 
 ## Overview
@@ -23,9 +27,18 @@ for RELION job-lineage visualization. Run `instantmap listen` in ChimeraX and th
 browser view open class maps, half maps, masks and angular distributions in this one ChimeraX window
 (no network port is opened; see the [release notes](https://github.com/LUKASinScience/ChimeraX-InstantMap/releases)).
 
-#### Version 1.3.0
+#### Version 1.3.1
 
 InstantMap browses Map, Mask, CryoSPARC, and RELION-project directories (local or over SSH/SFTP to a remote cluster), with auto-refresh, RELION job-history/lineage tracking, session save/restore, and a one-click toolbar button. See the [releases](https://github.com/LUKASinScience/ChimeraX-InstantMap/releases) for the version history that led up to this release.
+
+---
+
+## From map to figure and analysis
+
+InstantMap gets the map into ChimeraX. Two companion tools take it from there:
+
+- **[FigureStyle](https://lukasinscience.github.io/ChimeraX-FigureStyle/)** applies a named style (lighting, cartoon, density display, symmetry views) and saves the image - for the map you just opened.
+- **[ChopChopMF](https://lukasinscience.github.io/ChopChopMF/)** analyses the model you build into it: PAE interface scores, PDBePISA, Foldseek, AlphaMissense and more.
 
 ---
 

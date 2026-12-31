@@ -13,6 +13,10 @@ watches a directory for new MRC/MAP files and keeps the list up to date automati
 a CryoSPARC project, or over SSH on a remote cluster — so the latest iteration map is always one
 click away.
 
+![InstantMap teaser](assets/teaser.gif)
+
+*Teaser: browsing a Refine3D and a Class3D job, creating a mask, the RELION History with its job tree, and the CryoSPARC and SSH tabs. Demo project built from the public map EMD-101184 (human apoferritin), not real RELION output.*
+
 ## Finding it in ChimeraX
 
 Once installed, InstantMap adds a button in the **EM** section of ChimeraX's **Map** toolbar tab:
@@ -202,3 +206,10 @@ MIT — see
 
 Lukas W. Bauer, with AI-assisted development by Claude (Anthropic). Icon generated with Gemini
 (Google).
+
+## From map to figure and analysis
+
+InstantMap gets the map into ChimeraX. Two companion tools take it from there:
+
+- **[FigureStyle](https://lukasinscience.github.io/ChimeraX-FigureStyle/)** applies a named style (lighting, cartoon, density display, symmetry views) and saves the image - for the map you just opened.
+- **[ChopChopMF](https://lukasinscience.github.io/ChopChopMF/)** analyses the model you build into it: PAE interface scores, PDBePISA, Foldseek, AlphaMissense and more.
