@@ -207,6 +207,12 @@ MIT — see
 Lukas W. Bauer, with AI-assisted development by Claude (Anthropic). Icon generated with Gemini
 (Google).
 
+## Working outside ChimeraX?
+
+**[reliontree](https://lukasinscience.github.io/reliontree/)** shows the same RELION job history in your web browser, with no ChimeraX needed: the job tree, what changed between two jobs, FSC curves and class maps. Run it from a RELION project folder, or on a cluster and open it through an SSH port forward. Its **3D** buttons can hand maps over to the ChimeraX you already have open (`instantmap listen`).
+
+<p align="center"><img src="https://raw.githubusercontent.com/LUKASinScience/reliontree/main/docs/assets/mouse-hunt.gif" alt="reliontree: the job tree of a RELION project in the browser" width="520" /></p>
+
 ## From map to figure and analysis
 
 InstantMap gets the map into ChimeraX. Two companion tools take it from there:
